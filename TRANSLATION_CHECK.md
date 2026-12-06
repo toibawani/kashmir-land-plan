@@ -136,6 +136,8 @@ Every string the app shows on the critical path, in the three languages it offer
 | `data.importHint` | Choose a backup file made by this app. It replaces what is here now, so export first if you want to keep it. | इस ऐप से बनी बैकअप फ़ाइल चुनें। यह यहाँ मौजूद डेटा की जगह लेगी, इसलिए पहले निर्यात कर लें। | اس ایپ سے بنی بیک اپ فائل چنیں۔ یہ یہاں موجود ڈیٹا کی جگہ لے گی، اس لیے پہلے برآمد کر لیں۔ |
 | `data.deleteAll` | Delete everything on this device | इस डिवाइस से सब कुछ मिटाएँ | اس ڈیوائس سے سب کچھ مٹائیں |
 | `data.deleteHint` | Removes every plan, the draft, the language choice and the feedback answers. This cannot be undone. | हर योजना, मसौदा, भाषा का चयन और फ़ीडबैक के जवाब हट जाएँगे। इसे वापस नहीं लाया जा सकता। | ہر منصوبہ، مسودہ، زبان کا انتخاب اور فیڈبیک کے جوابات ہٹ جائیں گے۔ اسے واپس نہیں لایا جا سکتا۔ |
+| `data.lastBackup` | Last backup: {date} | पिछला बैकअप: {date} | پیچھے_up Backup: {date} |
+| `data.noBackup` | No backup taken yet. Export one before you need it. | अभी तक कोई बैकअप नहीं लिया गया है। निर्यात करने की आवश्यकता है | آن تاکین backup نہیں لیا گیا ہے۔ NhậtExport ضروری ہے |
 | `data.back` | Back to my plans | मेरी योजनाओं पर वापस | میرے منصوبوں پر واپس |
 | `data.exported` | Backup saved on this device as a JSON file. | बैकअप इस डिवाइस पर JSON फ़ाइल के रूप में सहेजा गया। | بیک اپ اس ڈیوائس پر JSON فائل کے طور پر محفوظ ہو گیا۔ |
 | `data.imported` | {count} plans restored. Your saved plans now match the file. | {count} योजनाएँ बहाल हुईं। आपकी सहेजी योजनाएँ अब फ़ाइल से मिलती हैं। | {count} منصوبے بحال ہوئے۔ آپ کے محفوظ منصوبے اب فائل سے میل کھاتے ہیں۔ |
