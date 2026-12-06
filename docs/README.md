@@ -15,6 +15,7 @@ that matches why you are here.
 | Asking what is stored, or what leaves the phone | [privacy.html](../privacy.html) and [terms.html](../terms.html), linked in the app footer |
 | Reviewing a change | [CONTRIBUTING.md](../CONTRIBUTING.md), then [SECURITY.md](../SECURITY.md) |
 | Auditing the app before it is trusted | [AUDIT.md](AUDIT.md): the production-readiness review, item by item, and what this host cannot do |
+| Part B backend audit | [PART_B_AUDIT.md](PART_B_AUDIT.md): backend and distributed systems triage |
 | Looking at performance | [LIGHTHOUSE.md](../LIGHTHOUSE.md): scores, dates and what is left |
 | Looking for what changed | [CHANGELOG.md](../CHANGELOG.md) |
 | Checking what the suite enforces | [CHECKS.md](CHECKS.md): every rule, and the file to open when it fails |
