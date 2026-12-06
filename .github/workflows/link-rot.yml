@@ -1,0 +1,83 @@
+name: Source link rot check
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    name: Check source URLs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract URLs from sources.js and verify
+        id: check
+        run: |
+          set +e
+          node - <<'NODE'
+          const fs = require("fs");
+          const src = fs.readFileSync("js/sources.js", "utf8");
+          const urls = [...src.matchAll(/url:\s*"(https?:\/\/[^"]+)"/g)].map(m => m[1]);
+          const unique = [...new Set(urls)];
+          const dead = [];
+          const results = [];
+          for (const url of unique) {
+            try {
+              const res = await fetch(url, { method: "HEAD", redirect: "follow", signal: AbortSignal.timeout(20000) });
+              results.push({ url, status: res.status, ok: res.ok });
+              if (!res.ok) dead.push({ url, status: res.status });
+            } catch (e) {
+              results.push({ url, status: "error", ok: false, error: e.message });
+              dead.push({ url, status: "error", error: e.message });
+            }
+          }
+          fs.writeFileSync("link-rot-results.json", JSON.stringify(results, null, 2));
+          if (dead.length) {
+            console.error("Dead links: " + dead.length);
+            dead.forEach(d => console.error("  " + d.url + " -> " + d.status));
+            process.exit(1);
+          }
+          console.log("All " + unique.length + " source URLs reachable.");
+          NODE
+        continue-on-error: true
+      - name: Open an issue if any link is dead
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require("fs");
+            let dead = [];
+            try {
+              const r = JSON.parse(fs.readFileSync("link-rot-results.json", "utf8"));
+              dead = r.filter(x => !x.ok);
+            } catch (e) {}
+            const body = "The weekly source-link check found unreachable URLs.\n\n" +
+              dead.map(d => "- " + d.url + " (" + d.status + ")").join("\n") +
+              "\n\nRun: " + context.serverUrl + "/" + context.repo.owner + "/" + context.repo.repo + "/actions/runs/" + context.runId;
+            const existing = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: "open",
+              labels: "link-rot",
+            });
+            if (existing.data.length) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existing.data[0].number,
+                body: "Still broken. Latest run: " + context.serverUrl + "/" + context.repo.owner + "/" + context.repo.repo + "/actions/runs/" + context.runId + "\n\n" + dead.map(d => "- " + d.url).join("\n"),
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title: "Source link rot detected",
+                body: body,
+                labels: ["link-rot"],
+              });
+            }
