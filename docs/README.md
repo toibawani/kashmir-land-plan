@@ -22,4 +22,10 @@ that matches why you are here.
 | Proving the app works offline | [OFFLINE.md](OFFLINE.md): what is measured, what is not, and how to finish it |
 | Reviewing a Hindi or Urdu string | [TRANSLATION-REVIEW.md](TRANSLATION-REVIEW.md): what a reviewer checks and how a sign-off is recorded |
 
-[`issues/`](../issues/README.md) holds the known gaps, which are not promises.
+| Host move comparison | [HOST_MOVE_COMPARISON.md](HOST_MOVE_COMPARISON.md): GitHub Pages vs Cloudflare Pages/Netlify |
+| Real phone checklist | [REAL_PHONE_CHECKLIST.md](REAL_PHONE_CHECKLIST.md): real-device notes and Lighthouse record |
+| Village data sourcing | [VILLAGE_DATA_SOURCING.md](VILLAGE_DATA_SOURCING.md): LGD, Census 2011, revenue department |
+| Cost and time worksheet | [COST_TIME_WORKSHEET.md](COST_TIME_WORKSHEET.md): startup cost, time to first income, scheme, who to ask |
+| Runbook | [RUNBOOK.md](RUNBOOK.md): bad deploy, stale printed sheets, stuck service worker, endpoint abuse, dead source link |
+| Part A items 1-13 | [STEP1_PARTA_TABLE.md](STEP1_PARTA_TABLE.md): done/partial/not-started map |
+| [`issues/`](../issues/README.md) holds the known gaps, which are not promises.

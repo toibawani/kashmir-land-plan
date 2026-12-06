@@ -921,6 +921,53 @@ if (catalogue && SOURCES) {
   });
 }
 
+/* ---- 12. No raw innerHTML outside the html tagged template ---- */
+
+// The html tagged template (js/html.js) provides auto-escaping for HTML
+// interpolation. Raw innerHTML outside this module is a cross-site scripting
+// risk on a app that farmers read outdoors on cheap phones. This check reports
+// files that use innerHTML without going through the html template, so editors
+// can adopt it incrementally.
+
+function findRawInnerHTML(fileCode, filePath) {
+  // Match `el.innerHTML = ...` or `innerHTML = ...` but NOT the html template import/usage
+  var rawRe = /(?:el\.|window\.document\.|document\.)?innerHTML\s*=/gi;
+  var lines = fileCode.split("\n");
+  var matches = [];
+  lines.forEach(function (line, i) {
+    if (rawRe.test(line)) {
+      // Skip lines that import or reference html.js
+      if (filePath.endsWith("html.js")) return;
+      // Skip lines already using escapeHtml() or the html template
+      if (/escapeHtml\(/.test(line) || /html`/.test(line)) return;
+      matches.push({line: i + 1, text: line.trim()});
+    }
+  });
+  return matches;
+}
+
+var jsDir = path.join(root, "js");
+var jsFiles = [];
+function collectJsFiles(dir) {
+  fs.readdirSync(dir, { withFileTypes: true }).forEach(function (entry) {
+    var full = path.join(dir, entry.name);
+    if (entry.isDirectory()) collectJsFiles(full);
+    else if (entry.name.endsWith(".js")) jsFiles.push(full);
+  });
+}
+collectJsFiles(jsDir);
+
+jsFiles.forEach(function (file) {
+  var code = fs.readFileSync(file, "utf8");
+  var hits = findRawInnerHTML(code, file);
+  if (hits.length > 0) {
+    notes.push(file.replace(root + "/") + ": " + hits.length + " raw innerHTML assignment" + (hits.length > 1 ? "s" : "") + ":");
+    hits.slice(0, 3).forEach(function (h) {
+      notes.push("  line " + h.line + ": " + h.text.substring(0, 100));
+    });
+  }
+});
+
 /* ---- 11. An unchecked language must say so where it is chosen ---- */
 
 // The page notice only appears after the reader has already switched language,

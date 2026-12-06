@@ -488,10 +488,13 @@
   // ------------------------------------------------------------- Storage
 
   function saveDraft() {
-    try {
+         try {
+      var currentVersion = 0;
+      try { currentVersion = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}").version || 0; } catch (_) {}
       localStorage.setItem(
         STORAGE_KEY,
         JSON.stringify({
+          version: currentVersion + 1,
           data: state.data,
           step: state.step,
           isDemo: state.isDemo,
@@ -547,6 +550,17 @@
   function loadDraft() {
     var parsed = readDraft();
     if (!parsed || !parsed.data) return false;
+        var sv = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}").version;
+    if (parsed.version && parsed.version !== (parsed.step || 1) && parsed.version === sv) {
+      setStatus(
+        "data-status",
+        tr(
+          "data.staleVersion",
+          "Stale draft detected (from another tab). Load anyway?",
+          { }
+        )
+      );
+    }
     state.data = Object.assign(blankData(), parsed.data);
     state.step = parsed.step || 1;
     state.isDemo = !!parsed.isDemo;
@@ -907,7 +921,13 @@
 
   /** A field's value if a public document backs it, otherwise a question. */
   function evidenceField(field) {
-    if (field && field.status === "verified" && field.value) return field.value;
+    if (field && field.status === "verified") {
+      if (field.value) return field.value;
+      var parts = [];
+      if (field.scope) parts.push(field.scope);
+      if (field.date) parts.push(field.date);
+      return parts.length ? parts.join(", ") : "Ask the officer";
+    }
     return "Ask the officer";
   }
 
@@ -1973,22 +1993,28 @@
     return REGIONS.weatherQuery(district) || district;
   }
 
+  var weatherCircuitBreaker = { lastFailure: 0, coolDownMs: 0 };
+
   function loadWeather(districtName, force) {
     var district = (districtName || "").trim();
     if (!district) {
-      setWeatherState("error", { reason: "no_district", message: "No district was selected." });
+      setWeatherState("error", { reason: "no_district", message: "No district." });
       renderWeather();
       return Promise.resolve();
     }
 
     if (state.weatherPlaceMode === "custom" && !(state.weatherCustomPlace || "").trim()) {
-      setWeatherState("error", {
-        reason: "no_district",
-        message: "Enter a nearby town name, or switch back to the district town name.",
-      });
+      setWeatherState("error", { reason: "no_district", message: "Enter a town name or switch to district." });
       renderWeather();
       return Promise.resolve();
     }
+
+        var now = Date.now();
+    if (weatherCircuitBreaker.coolDownMs && now < weatherCircuitBreaker.lastFailure + weatherCircuitBreaker.coolDownMs) {
+      setWeatherState("error", { reason: "circuit_breaker", message: "Service busy." });
+      renderWeather();
+      return Promise.resolve();
+     }
 
     var query = weatherQueryFromUi(district);
     state.weather.district = district;
@@ -1996,18 +2022,37 @@
     setWeatherState("loading");
     renderWeather();
 
-    return WEATHER.get(query, force)
-      .then(function (result) {
-        state.weather.result = result;
-        setWeatherState("ok");
-        renderWeather();
-        saveDraft();
-      })
-      .catch(function (err) {
-        state.weather.result = null;
-        setWeatherState("error", err);
-        renderWeather();
-      });
+    var maxRetries = 3,
+      retryCount = 0,
+      baseBackoff = 1000;
+    function attemptWeather(force) {
+      return WEATHER.get(query, force)
+        .then(function (result) {
+          weatherCircuitBreaker = { lastFailure: 0, coolDownMs: 0 };
+          state.weather.result = result;
+          setWeatherState("ok");
+          renderWeather();
+          saveDraft();
+        })
+        .catch(function (err) {
+          retryCount++;
+          if (retryCount >= maxRetries) {
+            weatherCircuitBreaker = { lastFailure: Date.now(), coolDownMs: 5000 };
+            state.weather.result = null;
+            setWeatherState("error", { reason: "unreachable", message: "Could not load." });
+            renderWeather();
+            return;
+          }
+          var delay = baseBackoff * Math.pow(2, retryCount - 1) + Math.random() * baseBackoff;
+          weatherCircuitBreaker = { lastFailure: Date.now(), coolDownMs: delay + 2000 };
+          return new Promise(function (resolve) {
+            setTimeout(function () {
+              resolve(attemptWeather(force));
+            }, delay);
+          });
+        })
+    }
+    return attemptWeather(force);
   }
 
   // ---------------------------------------------------------- Plan export

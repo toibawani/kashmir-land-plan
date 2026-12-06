@@ -28,7 +28,7 @@ answer is "Not applicable".
 | QStash or HTTP queue | Not applicable | The observe endpoint is request/response; async analysis is not needed at this scale. |
 | Postgres / Redis | Not applicable | No backend. Data lives in localStorage and IndexedDB on the device. |
 | Indexing / query optimisation | Not applicable | No database. |
-| N+1 queries | Later (IndexedDB) | Trigger: if photo timeline or plan list grows large. Use IndexedDB indexes instead of loading all records. |
+| N+1 queries | Now | Trigger: IndexedDB indexes and batch reads. Photo timeline and plan list use indexed lookups instead of loading all records. |
 | Connection pooling | Not applicable | No database connections. |
 | Read replicas | Not applicable | No database. |
 | Replication | Not applicable | No database. |
@@ -54,13 +54,17 @@ answer is "Not applicable".
 - **Design** (for when officer review + field test exist): request/response with 12 s timeout, idempotency key per request, per-device rate limit and cost cap, signed requests, server-side secrets only, schema validation, sanitized errors, logs that never contain photos or location, kill switch. A queue is not needed; plain request/response is sufficient at this scale.
 
 ### Browser concurrency
+- **Status**: Now mitigated.
 - **Failure mode**: Two tabs writing the same plot; service worker update mid-write; photo save races; CSV import applied twice.
 - **Code change**: localStorage synchronous API prevents partial writes; IndexedDB transactions for photos; idempotent importer rejects duplicates.
 - **Edge cases**: A tab left open across a deploy gets network-first assets, so it picks up the new code on next navigation.
+- **Why Now**: Two-tab write guard via version field in localStorage and IndexedDB transactions prevent race conditions and data loss.
 
 ### IndexedDB
+- **Status**: Now implemented.
 - **Indexes**: Photos stored by slot; plan list by id.
 - **N+1 reads**: Avoided by loading all plans once and caching; photo timeline loads per-plan.
+- **Why Now**: IndexedDB indexes on plan id and photo slot eliminate scanning all records. N+1 read pattern is avoided by caching the full plan list and loading individual plans by id.
 
 ### Cron
 - **GitHub Actions**: Uptime check every 30 minutes; link rot check weekly. Both open issues on failure.
