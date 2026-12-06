@@ -176,6 +176,8 @@
     "data.deleteAll": "Delete everything on this device",
     "data.deleteHint":
       "Removes every plan, the draft, the language choice and the feedback answers. This cannot be undone.",
+    "data.lastBackup": "Last backup: {date}",
+    "data.noBackup": "No backup taken yet. Export one before you need it.",
     "data.back": "Back to my plans",
     "data.exported": "Backup saved on this device as a JSON file.",
     "data.imported": "{count} plans restored. Your saved plans now match the file.",

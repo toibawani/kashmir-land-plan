@@ -4795,6 +4795,19 @@
       );
       items.push(hasDraft ? tr("data.draftYes", "A draft of the form you last worked on") : tr("data.draftNo", "No draft saved"));
       items.push(tr("data.langYes", "Your language choice"));
+      // Last backup nudge: a farmer who has not exported in a while is told
+      // plainly, because this is the only copy of their plans.
+      var lastBackup = null;
+      try {
+        lastBackup = localStorage.getItem("mlmp_last_backup");
+      } catch (e) {
+        lastBackup = null;
+      }
+      if (lastBackup) {
+        items.push(tr("data.lastBackup", "Last backup: {date}", { date: lastBackup }));
+      } else {
+        items.push(tr("data.noBackup", "No backup taken yet. Export one before you need it."));
+      }
       host.innerHTML = items
         .map(function (line) {
           return "<li>" + escapeHtml(line) + "</li>";
@@ -4901,6 +4914,12 @@
         if (!DATA) return;
         var plans = plansAvailable() ? PLANS.list() : [];
         DATA.download(plans, readDraft());
+        try {
+          localStorage.setItem("mlmp_last_backup", new Date().toISOString().slice(0, 10));
+        } catch (e) {
+          /* ignore */
+        }
+        renderData();
         setStatus("data-status", tr("data.exported", "Backup saved on this device as a JSON file."));
       });
     $("#btn-data-import") &&
@@ -5394,6 +5413,16 @@
     updateOfflineBanner();
     initInstall();
     initReadButtons();
+    // Ask the browser to keep this app's storage when space runs short. This
+    // is a hint, not a promise, and it is safe to call even when denied. It
+    // keeps a farmer's plans and photos from being evicted silently.
+    if (navigator && navigator.storage && typeof navigator.storage.persist === "function") {
+      try {
+        navigator.storage.persist();
+      } catch (e) {
+        // Ignore: the app still works, only eviction protection is lost.
+      }
+    }
     registerServiceWorker();
     window.addEventListener("online", updateOfflineBanner);
     window.addEventListener("offline", function () {

@@ -10,7 +10,7 @@
  * Bump CACHE_VERSION when any cached file changes, so old copies are dropped.
  */
 
-var CACHE_VERSION = "mlmp-v44";
+var CACHE_VERSION = "mlmp-v45";
 var CORE_CACHE = CACHE_VERSION + "-core";
 var FONT_CACHE = CACHE_VERSION + "-fonts";
 
@@ -38,6 +38,7 @@ var CORE_ASSETS = [
   "./js/photos.js",
   "./js/speech.js",
   "./js/qr.js",
+  "./js/html.js",
   "./js/offline.js",
   "./js/visitfit.js",
   "./js/office.js",
