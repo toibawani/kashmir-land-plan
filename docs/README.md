@@ -9,6 +9,7 @@ that matches why you are here.
 | A farmer, or showing the app to one | the app itself; the [README](../README.md) for what it does and does not claim |
 | An agriculture officer with a sheet in hand | [REVIEW.md](../REVIEW.md): what a tick means and how it is recorded |
 | Running the first field test | [FIELD_TEST.md](../FIELD_TEST.md): the script and the one-page form |
+| Field test | [field-test-facilitator.md](field-test-facilitator.md): one-page facilitator sheet |
 | Checking a Hindi or Urdu translation | [TRANSLATION_CHECK.md](../TRANSLATION_CHECK.md): every string, side by side |
 | Asking why a figure is missing | [NEEDS_SOURCES.md](../NEEDS_SOURCES.md): each gap and who could close it |
 | Wondering why the app is built this way | [DECISIONS.md](DECISIONS.md): the trade-off behind each choice |
