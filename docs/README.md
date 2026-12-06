@@ -21,5 +21,7 @@ that matches why you are here.
 | Checking what the suite enforces | [CHECKS.md](CHECKS.md): every rule, and the file to open when it fails |
 | Proving the app works offline | [OFFLINE.md](OFFLINE.md): what is measured, what is not, and how to finish it |
 | Reviewing a Hindi or Urdu string | [TRANSLATION-REVIEW.md](TRANSLATION-REVIEW.md): what a reviewer checks and how a sign-off is recorded |
+| Part A status table | [STEP1_PARTA_TABLE.md](STEP1_PARTA_TABLE.md): done/partial/not-started map |
+| Officer review | [officer-instruction-sheet.md](officer-instruction-sheet.md): what to tick, how to reply |
 
 [`issues/`](../issues/README.md) holds the known gaps, which are not promises.
