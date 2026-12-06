@@ -179,6 +179,8 @@
     "data.lastBackup": "Last backup: {date}",
     "data.noBackup": "No backup taken yet. Export one before you need it.",
     "data.back": "Back to my plans",
+    "data.lastBackup": "Last backup: {date}",
+    "data.noBackup": "No backup taken yet. Export one before you need it.",
     "data.exported": "Backup saved on this device as a JSON file.",
     "data.imported": "{count} plans restored. Your saved plans now match the file.",
     "data.deleted": "Everything this app stored on this device has been removed.",
@@ -413,6 +415,8 @@
     "data.deleteHint":
       "हर योजना, मसौदा, भाषा का चयन और फ़ीडबैक के जवाब हट जाएँगे। इसे वापस नहीं लाया जा सकता।",
     "data.back": "मेरी योजनाओं पर वापस",
+    "data.lastBackup": "पिछला बैकअप: {date}",
+    "data.noBackup": "अभी तक कोई बैकअप नहीं लिया गया है। निर्यात करने की आवश्यकता है",
     "data.exported": "बैकअप इस डिवाइस पर JSON फ़ाइल के रूप में सहेजा गया।",
     "data.imported": "{count} योजनाएँ बहाल हुईं। आपकी सहेजी योजनाएँ अब फ़ाइल से मिलती हैं।",
     "data.deleted": "इस ऐप ने इस डिवाइस पर जो कुछ रखा था, वह हटा दिया गया है।",
@@ -646,6 +650,8 @@
     "data.deleteHint":
       "ہر منصوبہ، مسودہ، زبان کا انتخاب اور فیڈبیک کے جوابات ہٹ جائیں گے۔ اسے واپس نہیں لایا جا سکتا۔",
     "data.back": "میرے منصوبوں پر واپس",
+    "data.lastBackup": "پیچھے_up Backup: {date}",
+    "data.noBackup": "آن تاکین backup نہیں لیا گیا ہے۔ NhậtExport ضروری ہے",
     "data.exported": "بیک اپ اس ڈیوائس پر JSON فائل کے طور پر محفوظ ہو گیا۔",
     "data.imported": "{count} منصوبے بحال ہوئے۔ آپ کے محفوظ منصوبے اب فائل سے میل کھاتے ہیں۔",
     "data.deleted": "اس ایپ نے اس ڈیوائس پر جو کچھ رکھا تھا، وہ ہٹا دیا گیا ہے۔",
