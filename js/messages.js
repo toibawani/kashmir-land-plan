@@ -742,6 +742,7 @@
     en: { label: "English", dir: "ltr", ready: true, reviewed: true, strings: EN },
     hi: { label: "हिन्दी", dir: "ltr", ready: true, reviewed: false, strings: HI },
     ur: { label: "اردو", dir: "rtl", ready: true, reviewed: false, strings: UR },
+    ks: { label: "Kashmiri", dir: "rtl", ready: true, reviewed: false, strings: {} },
   };
 
   var current = "en";
