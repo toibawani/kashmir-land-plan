@@ -47,7 +47,7 @@ jobs:
         continue-on-error: true
       - name: Open an issue if any link is dead
         if: failure()
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const fs = require("fs");

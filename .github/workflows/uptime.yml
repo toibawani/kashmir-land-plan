@@ -28,7 +28,7 @@ jobs:
           fi
       - name: Open an issue if the ping failed
         if: failure()
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const title = "Live site uptime check failed";
